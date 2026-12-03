@@ -1,0 +1,55 @@
+name: Verify WOPI view mode
+on:
+  push:
+    branches: [verify/wopi-93]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 3
+      - name: Check handler output before and after the fix
+        run: |
+          git show HEAD~2:DocService/sources/wopiClient.js > /tmp/before.js
+          node --check DocService/sources/wopiClient.js
+          node <<'JS'
+          const fs = require('node:fs');
+          const vm = require('node:vm');
+          const assert = require('node:assert/strict');
+          async function check(path, mode, writable, expectedMode, expectedForced) {
+            const source = fs.readFileSync(path, 'utf8');
+            const handler = source.slice(source.indexOf('function getEditorHtml('), source.indexOf('function getConverterHtml('));
+            const warnings = [];
+            class Context {
+              logger = { info(){}, debug(){}, warn(m){ warnings.push(m); }, error(m,e){ throw e || Error(m); } };
+              initFromRequest(){} initTenantCache(){} setDocId(){} setUserSessionId(){} getCfg(k,v){return v;}
+            }
+            const fn = vm.runInNewContext(handler + '\ngetEditorHtml', {
+              co: async f => {const it=f(); let state=it.next(); while(!state.done) state=it.next(await state.value); return state.value;},
+              operationContext:{Context}, constants:{SHARD_KEY_WOPI_NAME:'key'}, cfgTokenOutboxAlgorithm:'HS256',
+              cfgTokenOutboxExpires:60, cfgWopiFileInfoBlockList:[], shutdownFlag:false,
+              checkFileInfo:()=>({BaseFileName:'a.docx',UserCanWrite:writable}), getFileTypeByInfo:()=> 'docx',
+              checkAndReplaceEmptyFile:()=>{}, prepareDocumentForEditing:()=>true, utils:{getBaseUrlByRequest(){},getJwtHsKey(){}},
+              tenantManager:{getTenantSecret(){}}, commonDefines:{c_oAscSecretType:{Browser:1}}, jwt:{sign(){return 'token';}}
+            });
+            let rendered;
+            await fn({params:{mode,documentType:'word'},query:{wopisrc:'https://host/files/1',usid:'test'},body:{}},
+                     {render(view,params){rendered=params;}});
+            assert.equal(rendered.token,'token');
+            assert.equal(rendered.userAuth.mode,expectedMode);
+            assert.equal(rendered.userAuth.forcedViewMode,expectedForced);
+            assert.equal(warnings.length,Number(expectedForced));
+            console.log(path,mode,writable,'=>',rendered.userAuth.mode,rendered.userAuth.forcedViewMode);
+          }
+          (async()=>{
+            const p='DocService/sources/wopiClient.js';
+            await check('/tmp/before.js','view',false,'view',true);
+            await check(p,'view',false,'view',false);
+            await check(p,'edit',false,'view',true);
+            await check(p,'edit',true,'edit',false);
+            await check(p,'view',true,'view',false);
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
