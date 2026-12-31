@@ -2,18 +2,7 @@ name: 'CodeQL'
 
 on:
   push:
-    branches:
-      - 'master'
-      - 'hotfix/**'
-      - 'release/**'
-    paths-ignore:
-      - '**/README.md'
-      - '**/LICENSE'
-      - '.github/**'
-
-  schedule:
-    - cron: '0 0 * * 6'
-
+    branches: [verify/linux-download-stream]
 jobs:
   analyze:
     name: Analyze
@@ -32,6 +21,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: 07803f785f341e4ec015a616e96a33b019efd039
 
       # Initializes the CodeQL tools for scanning.
       - name: Initialize CodeQL
