@@ -5,9 +5,7 @@ name: Lint & Format
 
 on:
   push:
-    branches:
-      - '**'
-
+    branches: [verify/download-stream-errors]
 jobs:
   code-quality:
     name: Code Quality Check
@@ -24,6 +22,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: 07803f785f341e4ec015a616e96a33b019efd039
 
       - name: Setup Node.js ${{ matrix.node-version }}
         uses: actions/setup-node@v4

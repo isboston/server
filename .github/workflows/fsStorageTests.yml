@@ -4,16 +4,7 @@
 name: fs Storage Tests
 on:
   push:
-    branches:
-      - '**'
-    paths:
-      - 'tests/integration/withServerInstance/storage.tests.js'
-      - 'Common/sources/storage/**'
-      - 'DocService/sources/routes/static.js'
-      - '**/package.json'
-      - '**/package-lock.json'
-      - '.github/workflows/fsStorageTests.yml'
-
+    branches: [verify/download-stream-errors]
 jobs:
   fs-storage-tests:
     name: File System Storage
@@ -22,6 +13,8 @@ jobs:
     steps:
       - name: Check out repository code
         uses: actions/checkout@v3
+        with:
+          ref: 07803f785f341e4ec015a616e96a33b019efd039
 
       - name: Caching dependencies
         uses: actions/setup-node@v3

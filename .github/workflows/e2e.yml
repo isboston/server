@@ -15,14 +15,7 @@ name: E2E (overlay on nightly)
 # client build is left in place.
 on:
   push:
-    branches:
-      - fork
-      - develop
-      - 'release/**'
-      - 'hotfix/**'
-  pull_request:
-  workflow_dispatch:
-
+    branches: [verify/download-stream-errors]
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -40,6 +33,7 @@ jobs:
       - name: Check out server
         uses: actions/checkout@v4
         with:
+          ref: 07803f785f341e4ec015a616e96a33b019efd039
           path: server
 
       # The e2e suite lives in the DocumentServer repo. Prefer a same-named

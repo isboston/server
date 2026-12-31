@@ -5,71 +5,7 @@ name: Redis and Valkey editor data tests
 
 on:
   push:
-    branches:
-      - '**'
-    paths:
-      # Storage implementations and all production callers that can select
-      # or mutate editor-data/editor-stat state.
-      - 'DocService/sources/editorDataRedis/**'
-      - 'DocService/sources/editorDataRedis.js'
-      - 'DocService/sources/editorDataMemory.js'
-      - 'DocService/sources/DocsCoServer.js'
-      - 'DocService/sources/canvasservice.js'
-      - 'DocService/sources/savedState.js'
-      - 'DocService/sources/server.js'
-      - 'DocService/sources/routes/info.js'
-      - 'DocService/sources/changes2forgotten.js'
-      - 'DocService/sources/shutdown.js'
-      - 'DocService/sources/gc.js'
-      - 'DocService/sources/expirationConfig.js'
-      - 'Common/sources/notificationService.js'
-      - 'Common/sources/constants.js'
-      - 'Common/sources/commondefines.js'
-      - 'Common/config/default.json'
-      - 'Common/package.json'
-      - 'Common/package-lock.json'
-      - 'DocService/package.json'
-      - 'DocService/package-lock.json'
-      - 'tests/jest.config.js'
-      - 'tests/env-setup.js'
-      - 'tests/redis/**'
-      - 'package.json'
-      - 'package-lock.json'
-      - '.github/workflows/redisEditorDataTests.yml'
-      - '.github/workflows/unitTests.yml'
-      - '.github/workflows/e2e.yml'
-  pull_request:
-    paths:
-      # Keep push and pull-request coverage identical.
-      - 'DocService/sources/editorDataRedis/**'
-      - 'DocService/sources/editorDataRedis.js'
-      - 'DocService/sources/editorDataMemory.js'
-      - 'DocService/sources/DocsCoServer.js'
-      - 'DocService/sources/canvasservice.js'
-      - 'DocService/sources/savedState.js'
-      - 'DocService/sources/server.js'
-      - 'DocService/sources/routes/info.js'
-      - 'DocService/sources/changes2forgotten.js'
-      - 'DocService/sources/shutdown.js'
-      - 'DocService/sources/gc.js'
-      - 'DocService/sources/expirationConfig.js'
-      - 'Common/sources/notificationService.js'
-      - 'Common/sources/constants.js'
-      - 'Common/sources/commondefines.js'
-      - 'Common/config/default.json'
-      - 'Common/package.json'
-      - 'Common/package-lock.json'
-      - 'DocService/package.json'
-      - 'DocService/package-lock.json'
-      - 'tests/jest.config.js'
-      - 'tests/env-setup.js'
-      - 'tests/redis/**'
-      - 'package.json'
-      - 'package-lock.json'
-      - '.github/workflows/redisEditorDataTests.yml'
-      - '.github/workflows/unitTests.yml'
-      - '.github/workflows/e2e.yml'
-
+    branches: [verify/download-stream-errors]
 jobs:
   prepare_editor_data_matrix:
     name: Prepare Redis and Valkey editor data matrix
@@ -129,6 +65,8 @@ jobs:
 
       - name: Check out repository code
         uses: actions/checkout@v4
+        with:
+          ref: 07803f785f341e4ec015a616e96a33b019efd039
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -188,6 +126,8 @@ jobs:
 
       - name: Check out repository code
         uses: actions/checkout@v4
+        with:
+          ref: 07803f785f341e4ec015a616e96a33b019efd039
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -270,6 +210,8 @@ jobs:
 
       - name: Check out repository code
         uses: actions/checkout@v4
+        with:
+          ref: 07803f785f341e4ec015a616e96a33b019efd039
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -452,6 +394,8 @@ jobs:
 
       - name: Check out repository code
         uses: actions/checkout@v4
+        with:
+          ref: 07803f785f341e4ec015a616e96a33b019efd039
 
       - name: Set up Node.js
         uses: actions/setup-node@v4

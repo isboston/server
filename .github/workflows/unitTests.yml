@@ -4,15 +4,7 @@
 name: Service unit tests
 on:
   push:
-    branches:
-      - '**'
-    paths:
-      - '**.js'
-      - '**/package.json'
-      - '**/package-lock.json'
-      - '.github/workflows/unitTests.yml'
-      - '!tests/integration/**'
-      - 'tests/integration/rabbitmq/**'
+    branches: [verify/download-stream-errors]
 jobs:
   unit-tests:
     name: Service unit tests
@@ -33,6 +25,8 @@ jobs:
     steps:
       - name: Check out repository code
         uses: actions/checkout@v3
+        with:
+          ref: 07803f785f341e4ec015a616e96a33b019efd039
 
       - name: Caching dependencies
         uses: actions/setup-node@v3

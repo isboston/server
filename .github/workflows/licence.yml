@@ -18,11 +18,8 @@
 name: Licence notices
 
 on:
-  pull_request:
-    branches: [main]
   push:
-    branches: [main]
-
+    branches: [verify/download-stream-errors]
 permissions:
   contents: read
 
@@ -36,6 +33,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: 07803f785f341e4ec015a616e96a33b019efd039
           fetch-depth: 0
           persist-credentials: false
+      - name: Fetch upstream licence reference tags
+        run: git fetch --no-tags https://github.com/Euro-Office/server.git 'refs/tags/upstream/*:refs/tags/upstream/*'
       - uses: Euro-Office/.github/actions/licence@main # zizmor: ignore[unpinned-uses] organization action, pins the tooling itself
